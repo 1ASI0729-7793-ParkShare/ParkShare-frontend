@@ -1,16 +1,16 @@
 <section class="owner-payouts">
   <header class="owner-payouts__header">
-    <h1 class="owner-payouts__title">Mis ingresos</h1>
+    <h1 class="owner-payouts__title">{{ 'payments.title' | translate }}</h1>
     <p class="owner-payouts__subtitle">
-      Revisa tu balance acumulado, solicita transferencias y monitorea el detalle de cobros.
+      {{ 'payments.subtitle' | translate }}
     </p>
   </header>
 
   @if (store.loading()) {
-    <p class="owner-payouts__message">Cargando tus ingresos...</p>
+    <p class="owner-payouts__message">{{ 'payments.loading' | translate }}</p>
   } @else if (store.payout(); as payout) {
     @if (store.error()) {
-      <p class="owner-payouts__error">{{ store.error() }}</p>
+      <p class="owner-payouts__error">{{ store.error()! | translate }}</p>
     }
 
     <div class="owner-payouts__grid">
@@ -24,8 +24,8 @@
     </div>
   } @else {
     <div class="owner-payouts__message">
-      <p>{{ store.error() ?? 'No hay información de ingresos para mostrar.' }}</p>
-      <button type="button" class="owner-payouts__retry" (click)="onRetry()">Reintentar</button>
+      <p>{{ (store.error() ?? 'payments.empty') | translate }}</p>
+      <button type="button" class="owner-payouts__retry" (click)="onRetry()">{{ 'payments.retry' | translate }}</button>
     </div>
   }
 </section>

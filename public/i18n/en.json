@@ -77,6 +77,159 @@
       "generic": "Something went wrong. Please try again."
     }
   },
+  "parkingSpace": {
+    "navigation": {
+      "ownerMenu": "Owner navigation",
+      "mySpaces": "My parking spaces",
+      "driver": "Driver",
+      "owner": "Owner",
+      "location": "Lima, Peru"
+    },
+    "common": {
+      "loading": "Loading parking spaces..."
+    },
+    "actions": {
+      "create": "Publish parking space",
+      "publishFirst": "Publish my first parking space",
+      "publish": "Publish space",
+      "edit": "Edit",
+      "editDetails": "Edit details",
+      "editSchedule": "Edit schedule",
+      "pausePublication": "Pause listing",
+      "reactivatePublication": "Reactivate listing",
+      "availability": "Availability",
+      "pricing": "Rate",
+      "backToList": "Back to my parking spaces",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saveRate": "Save rate",
+      "saveAvailability": "Save availability",
+      "addPeriod": "Add period",
+      "remove": "Remove"
+    },
+    "list": {
+      "eyebrow": "Parking Space Management",
+      "title": "My parking spaces",
+      "description": "Publish your spaces and keep their availability and rates up to date.",
+      "emptyTitle": "You haven't published a parking space yet",
+      "emptyDescription": "Create your first listing to start managing the space from ParkShare."
+    },
+    "card": {
+      "hourlyRate": "Hourly rate",
+      "accumulatedIncome": "Accumulated income",
+      "everyDay": "Mon – Sun",
+      "weekdays": "Mon – Fri",
+      "weekend": "Sat – Sun",
+      "noSchedule": "No schedule",
+      "photos": "photos",
+      "periods": "available periods"
+    },
+    "status": {
+      "published": "Published",
+      "paused": "Paused"
+    },
+    "create": {
+      "eyebrow": "US06 · Publication",
+      "title": "Publish a parking space",
+      "description": "Enter the essential information about the space. You can adjust these details later."
+    },
+    "edit": {
+      "eyebrow": "US07 · Editing",
+      "title": "Edit parking space",
+      "description": "Update the address and photos of the listing."
+    },
+    "availability": {
+      "eyebrow": "US08 · Availability",
+      "title": "Set availability",
+      "description": "Define one or more periods during which the space can be booked.",
+      "period": "Period"
+    },
+    "pricing": {
+      "eyebrow": "US09 · Rate",
+      "title": "Set rate",
+      "description": "Set a valid hourly rate for future bookings."
+    },
+    "form": {
+      "details": "Space details",
+      "name": "Title",
+      "address": "Address",
+      "photos": "Photo links",
+      "photosHint": "One link per line or separated by commas",
+      "features": "Features",
+      "featuresHint": "You can select one or several options.",
+      "hourlyRate": "Hourly rate",
+      "initialAvailability": "Initial availability",
+      "day": "Day",
+      "startTime": "Start time",
+      "endTime": "End time"
+    },
+    "features": {
+      "covered": "Covered",
+      "automaticGate": "Automatic gate",
+      "security24h": "24/7 security",
+      "concierge": "Concierge",
+      "securityCameras": "Security cameras"
+    },
+    "validation": {
+      "nameRequired": "The title is required.",
+      "addressRequired": "The address is required.",
+      "ratePositive": "The rate must be greater than zero.",
+      "timeRange": "The start time must be earlier than the end time."
+    },
+    "errors": {
+      "load": "The parking spaces could not be loaded.",
+      "notFound": "The requested parking space was not found.",
+      "create": "The parking space could not be published.",
+      "update": "The parking space could not be updated.",
+      "availability": "The availability could not be updated.",
+      "pricing": "The rate could not be updated.",
+      "publicationStatus": "The listing status could not be updated."
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
+  },
+  "reputation": {
+    "rating": {
+      "title": "Rate your experience",
+      "description": "Share your experience after completing a booking.",
+      "scoreLabel": "Select your rating",
+      "scoreOption": "{{score}} out of 5 stars",
+      "commentLabel": "Comment (optional)",
+      "commentPlaceholder": "Tell us about your experience...",
+      "submit": "Submit rating",
+      "success": "Your rating has been submitted.",
+      "error": "Unable to submit your rating."
+    },
+    "summary": {
+      "title": "User reputation",
+      "totalRatings": "{{count}} ratings received",
+      "noRatings": "No ratings yet.",
+      "noData": "Reputation information is unavailable."
+    },
+    "page": {
+      "title": "Reputation",
+      "reviews": "Received reviews"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Open notifications",
+    "unreadCount": "{{count}} unread notifications",
+    "empty": "You have no notifications.",
+    "markAsRead": "Mark as read",
+    "read": "Read"
+  },
+  "common": {
+    "loading": "Loading...",
+    "loadError": "An error occurred while loading the information."
+  },
   "booking": {
     "day": {
       "yesterday": "Yesterday",
@@ -304,6 +457,37 @@
     "empty": "You have not sent any alerts.",
     "errors": {
       "generic": "The action could not be completed. If this is an emergency, call 116, 105 or 106."
+    }
+  },
+  "payments": {
+    "title": "My earnings",
+    "subtitle": "Review your accumulated balance, request transfers and track payment details.",
+    "loading": "Loading your earnings...",
+    "empty": "There is no earnings information to display.",
+    "retry": "Retry",
+    "errors": {
+      "load": "Your earnings could not be loaded. Please try again.",
+      "transfer": "The transfer could not be completed. Please try again."
+    },
+    "balance": {
+      "available": "Available balance",
+      "fee": "Service fee of {{rate}}% applied at payout.",
+      "transfer": "Transfer to my bank",
+      "transferring": "Transferring...",
+      "completed": "Completed:",
+      "inTransit": "In transit:",
+      "linkedAccount": "Linked account:"
+    },
+    "transactions": {
+      "title": "Payment details",
+      "empty": "You have no payments yet.",
+      "driver": "Driver",
+      "space": "Parking space",
+      "date": "Date",
+      "time": "Time",
+      "received": "Received",
+      "showing": "Showing {{count}} recent transactions",
+      "viewAll": "View full history ›"
     }
   }
 }

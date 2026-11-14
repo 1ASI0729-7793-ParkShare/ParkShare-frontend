@@ -46,7 +46,7 @@ export class PaymentsStore {
         this.loadingSignal.set(false);
       },
       error: () => {
-        this.errorSignal.set('No se pudieron cargar tus ingresos. Intenta nuevamente.');
+        this.errorSignal.set('payments.errors.load');
         this.loadingSignal.set(false);
       },
     });
@@ -65,7 +65,7 @@ export class PaymentsStore {
         this.transferringSignal.set(false);
       },
       error: () => {
-        this.errorSignal.set('No se pudo realizar la transferencia. Intenta nuevamente.');
+        this.errorSignal.set('payments.errors.transfer');
         this.transferringSignal.set(false);
       },
     });

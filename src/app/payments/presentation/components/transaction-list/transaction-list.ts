@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { PaymentTransaction } from '../../../domain/model/payment-transaction.entity';
@@ -5,7 +6,7 @@ import { PaymentTransaction } from '../../../domain/model/payment-transaction.en
 
 @Component({
   selector: 'app-transaction-list',
-  imports: [CurrencyPipe, DatePipe, ],
+  imports: [CurrencyPipe, DatePipe, TranslatePipe],
   templateUrl: './transaction-list.html',
   styleUrl: './transaction-list.css',
 })

@@ -1,17 +1,17 @@
 <section class="transaction-list">
-  <h2 class="transaction-list__title">Detalle de cobros</h2>
+  <h2 class="transaction-list__title">{{ 'payments.transactions.title' | translate }}</h2>
 
   @if (transactions().length === 0) {
-    <p class="transaction-list__empty">Aún no tienes cobros registrados.</p>
+    <p class="transaction-list__empty">{{ 'payments.transactions.empty' | translate }}</p>
   } @else {
     <table class="transaction-list__table">
       <thead>
         <tr>
-          <th>Conductor</th>
-          <th>Cochera</th>
-          <th>Fecha</th>
-          <th>Tiempo</th>
-          <th class="transaction-list__right">Recibido</th>
+          <th>{{ 'payments.transactions.driver' | translate }}</th>
+          <th>{{ 'payments.transactions.space' | translate }}</th>
+          <th>{{ 'payments.transactions.date' | translate }}</th>
+          <th>{{ 'payments.transactions.time' | translate }}</th>
+          <th class="transaction-list__right">{{ 'payments.transactions.received' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -32,10 +32,10 @@
 
   <footer class="transaction-list__footer">
     <span class="transaction-list__muted">
-      Mostrando {{ transactions().length }} transacciones recientes
+      {{ 'payments.transactions.showing' | translate: { count: transactions().length } }}
     </span>
     <button type="button" class="transaction-list__link" (click)="onViewHistory()">
-      Ver todo el historial ›
+      {{ 'payments.transactions.viewAll' | translate }}
     </button>
   </footer>
 </section>

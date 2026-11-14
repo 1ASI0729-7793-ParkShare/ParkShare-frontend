@@ -1,10 +1,10 @@
 <section class="balance-card">
-  <p class="balance-card__label">Saldo disponible</p>
+  <p class="balance-card__label">{{ 'payments.balance.available' | translate }}</p>
   <p class="balance-card__amount">
     {{ payout().availableBalance | currency: 'PEN' : 'S/ ' : '1.2-2' }}
   </p>
   <p class="balance-card__note">
-    Tarifa por servicio de {{ payout().commissionRate }}% aplicada al cobrar.
+    {{ 'payments.balance.fee' | translate: { rate: payout().commissionRate } }}
   </p>
  
   <button
@@ -13,20 +13,20 @@
     [disabled]="!canTransfer()"
     (click)="onTransfer()"
   >
-    {{ transferring() ? 'Transfiriendo...' : 'Transferir a mi banco' }}
+    {{ (transferring() ? 'payments.balance.transferring' : 'payments.balance.transfer') | translate }}
   </button>
  
   <dl class="balance-card__details">
     <div class="balance-card__row">
-      <dt>Completadas:</dt>
+      <dt>{{ 'payments.balance.completed' | translate }}</dt>
       <dd>{{ payout().completedAmount | currency: 'PEN' : 'S/ ' : '1.2-2' }}</dd>
     </div>
     <div class="balance-card__row">
-      <dt>En tránsito:</dt>
+      <dt>{{ 'payments.balance.inTransit' | translate }}</dt>
       <dd>{{ payout().inTransitAmount | currency: 'PEN' : 'S/ ' : '1.2-2' }}</dd>
     </div>
     <div class="balance-card__row">
-      <dt>Cuenta vinculada:</dt>
+      <dt>{{ 'payments.balance.linkedAccount' | translate }}</dt>
       <dd>{{ payout().linkedAccount }}</dd>
     </div>
   </dl>

@@ -19,6 +19,7 @@
       "requests": "Solicitudes",
       "parkingSpaces": "Mis cocheras",
       "earnings": "Mis ingresos",
+      "payments": "Mis ingresos",
       "incidents": "Incidencias",
       "emergency": "Emergencia SOS"
     }
@@ -196,38 +197,38 @@
   },
   "reputation": {
     "rating": {
-      "title": "Rate your experience",
-      "description": "Share your experience after completing a booking.",
-      "scoreLabel": "Select your rating",
-      "scoreOption": "{{score}} out of 5 stars",
-      "commentLabel": "Comment (optional)",
-      "commentPlaceholder": "Tell us about your experience...",
-      "submit": "Submit rating",
-      "success": "Your rating has been submitted.",
-      "error": "Unable to submit your rating."
+      "title": "Califica tu experiencia",
+      "description": "Comparte tu experiencia después de completar una reserva.",
+      "scoreLabel": "Selecciona tu calificación",
+      "scoreOption": "{{score}} de 5 estrellas",
+      "commentLabel": "Comentario (opcional)",
+      "commentPlaceholder": "Cuéntanos sobre tu experiencia...",
+      "submit": "Enviar calificación",
+      "success": "Tu calificación fue enviada.",
+      "error": "No se pudo enviar tu calificación."
     },
     "summary": {
-      "title": "User reputation",
-      "totalRatings": "{{count}} ratings received",
-      "noRatings": "No ratings yet.",
-      "noData": "Reputation information is unavailable."
+      "title": "Reputación del usuario",
+      "totalRatings": "{{count}} calificaciones recibidas",
+      "noRatings": "Aún no hay calificaciones.",
+      "noData": "La información de reputación no está disponible."
     },
     "page": {
-      "title": "Reputation",
-      "reviews": "Received reviews"
+      "title": "Reputación",
+      "reviews": "Reseñas recibidas"
     }
   },
   "notifications": {
-    "title": "Notifications",
-    "open": "Open notifications",
-    "unreadCount": "{{count}} unread notifications",
-    "empty": "You have no notifications.",
-    "markAsRead": "Mark as read",
-    "read": "Read"
+    "title": "Notificaciones",
+    "open": "Abrir notificaciones",
+    "unreadCount": "{{count}} notificaciones sin leer",
+    "empty": "No tienes notificaciones.",
+    "markAsRead": "Marcar como leída",
+    "read": "Leída"
   },
   "common": {
-    "loading": "Loading...",
-    "loadError": "An error occurred while loading the information."
+    "loading": "Cargando...",
+    "loadError": "Ocurrió un error al cargar la información."
   },
   "booking": {
     "day": {
@@ -456,6 +457,37 @@
     "empty": "No has enviado alertas.",
     "errors": {
       "generic": "No se pudo completar la acción. Si es una emergencia, llama al 116, 105 o 106."
+    }
+  },
+  "payments": {
+    "title": "Mis ingresos",
+    "subtitle": "Revisa tu balance acumulado, solicita transferencias y monitorea el detalle de cobros.",
+    "loading": "Cargando tus ingresos...",
+    "empty": "No hay información de ingresos para mostrar.",
+    "retry": "Reintentar",
+    "errors": {
+      "load": "No se pudieron cargar tus ingresos. Intenta nuevamente.",
+      "transfer": "No se pudo realizar la transferencia. Intenta nuevamente."
+    },
+    "balance": {
+      "available": "Saldo disponible",
+      "fee": "Tarifa por servicio de {{rate}}% aplicada al cobrar.",
+      "transfer": "Transferir a mi banco",
+      "transferring": "Transfiriendo...",
+      "completed": "Completadas:",
+      "inTransit": "En tránsito:",
+      "linkedAccount": "Cuenta vinculada:"
+    },
+    "transactions": {
+      "title": "Detalle de cobros",
+      "empty": "Aún no tienes cobros registrados.",
+      "driver": "Conductor",
+      "space": "Cochera",
+      "date": "Fecha",
+      "time": "Tiempo",
+      "received": "Recibido",
+      "showing": "Mostrando {{count}} transacciones recientes",
+      "viewAll": "Ver todo el historial ›"
     }
   }
 }

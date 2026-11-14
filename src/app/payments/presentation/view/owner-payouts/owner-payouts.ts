@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { CURRENT_OWNER_ID } from '../../../../shared/domain/model/current-user';
 import { Component, inject, OnInit } from '@angular/core';
 import { PaymentsStore } from '../../../application/payments.store';
@@ -8,7 +9,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-owner-payouts',
-  imports: [BalanceCard, TransactionList,CommonModule, ],
+  imports: [BalanceCard, TransactionList, CommonModule, TranslatePipe],
   templateUrl: './owner-payouts.html',
   styleUrl: './owner-payouts.css',
 })
