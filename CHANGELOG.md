@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - 2026-11-13
+## [3.0.0] - 2026-11-13
 
 Third delivery: the Angular frontend is now linked to the ParkShare Spring Boot backend (`ParkShare-Platform`), deployed on Render with a Neon PostgreSQL database. The frontend is published on GitHub Pages.
 
@@ -30,7 +30,7 @@ Third delivery: the Angular frontend is now linked to the ParkShare Spring Boot 
 - Removed client-side dashboard calculation (`OwnerListing` entity, owner listings and bookings endpoints, assembler and response) now that the backend computes the dashboard.
 - Local mock data in `db.json` is no longer used by the default configuration.
 
-## [1.1.0] - 2026-10-11
+## [2.0.0] - 2026-10-11
 
 Second delivery: the frontend consumes a fake API deployed on Render and the safety bounded contexts are added.
 
