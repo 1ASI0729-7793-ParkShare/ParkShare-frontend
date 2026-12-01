@@ -489,5 +489,39 @@
       "showing": "Mostrando {{count}} transacciones recientes",
       "viewAll": "Ver todo el historial ›"
     }
+  },
+  "iam": {
+    "signOut": "Cerrar sesión",
+    "fields": {
+      "username": "Usuario",
+      "password": "Contraseña",
+      "role": "Tipo de cuenta"
+    },
+    "signIn": {
+      "title": "Iniciar sesión",
+      "subtitle": "Ingresa con tu cuenta de ParkShare.",
+      "submit": "Ingresar",
+      "loading": "Ingresando…",
+      "noAccount": "¿No tienes cuenta?",
+      "goSignUp": "Regístrate"
+    },
+    "signUp": {
+      "title": "Crear cuenta",
+      "subtitle": "Elige si quieres reservar o ofrecer cocheras.",
+      "submit": "Crear cuenta",
+      "loading": "Creando…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "goSignIn": "Inicia sesión"
+    },
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "usernameMin": "Mínimo 3 caracteres.",
+      "passwordMin": "Mínimo 8 caracteres.",
+      "invalidCredentials": "Usuario o contraseña incorrectos.",
+      "usernameTaken": "Ese usuario ya existe.",
+      "invalidData": "Revisa los datos ingresados.",
+      "network": "No se pudo conectar con el servidor. Intenta de nuevo.",
+      "generic": "Ocurrió un error inesperado."
+    }
   }
 }

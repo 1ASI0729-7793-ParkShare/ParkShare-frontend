@@ -1,0 +1,58 @@
+<div class="iam-page">
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <div class="brand">
+        <span class="brand-logo">P</span>
+        <span class="brand-name">{{ 'app.title' | translate }}</span>
+      </div>
+      <h1>{{ 'iam.signUp.title' | translate }}</h1>
+      <p class="subtitle">{{ 'iam.signUp.subtitle' | translate }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.username' | translate }}</mat-label>
+          <input matInput formControlName="username" autocomplete="username" />
+          @if (form.controls.username.hasError('required')) {
+            <mat-error>{{ 'iam.errors.required' | translate }}</mat-error>
+          } @else if (form.controls.username.hasError('minlength')) {
+            <mat-error>{{ 'iam.errors.usernameMin' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.password' | translate }}</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>{{ 'iam.errors.required' | translate }}</mat-error>
+          } @else if (form.controls.password.hasError('minlength')) {
+            <mat-error>{{ 'iam.errors.passwordMin' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.role' | translate }}</mat-label>
+          <mat-select formControlName="role">
+            @for (role of roles; track role) {
+              <mat-option [value]="role">
+                {{ (role === 'OWNER' ? 'roles.owner' : 'roles.driver') | translate }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        @if (store.errorKey(); as key) {
+          <p class="error-banner" role="alert">{{ key | translate }}</p>
+        }
+
+        <button mat-flat-button type="submit" [disabled]="store.loading()">
+          {{ (store.loading() ? 'iam.signUp.loading' : 'iam.signUp.submit') | translate }}
+        </button>
+      </form>
+
+      <p class="switch">
+        {{ 'iam.signUp.haveAccount' | translate }}
+        <a routerLink="/iam/sign-in">{{ 'iam.signUp.goSignIn' | translate }}</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,4 +1,4 @@
-import { provideHttpClient, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import {
   ApplicationConfig,
   computed,
@@ -11,6 +11,7 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideTranslateService } from '@ngx-translate/core';
 import { REPUTATION_NOTIFICATIONS_PROVIDERS } from './reputation-notifications/infrastructure/reputation-notification.providers';
 import { routes } from './app.routes';
+import { iamInterceptor } from './iam/infrastructure/iam.interceptor';
 import { NAV_BADGES } from './shared/presentation/components/layout/nav-badges';
 import { ReportAnalyticsStore } from './report-analytics/application/report-analytics.store';
 
@@ -26,7 +27,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withXhr()),
+    provideHttpClient(withXhr(), withInterceptors([iamInterceptor])),
     provideTranslateService({
       loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
       lang: 'es',

@@ -489,5 +489,39 @@
       "showing": "Showing {{count}} recent transactions",
       "viewAll": "View full history ›"
     }
+  },
+  "iam": {
+    "signOut": "Sign out",
+    "fields": {
+      "username": "Username",
+      "password": "Password",
+      "role": "Account type"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Log in with your ParkShare account.",
+      "submit": "Sign in",
+      "loading": "Signing in…",
+      "noAccount": "Don't have an account?",
+      "goSignUp": "Sign up"
+    },
+    "signUp": {
+      "title": "Create account",
+      "subtitle": "Choose whether you want to book or offer parking spaces.",
+      "submit": "Create account",
+      "loading": "Creating…",
+      "haveAccount": "Already have an account?",
+      "goSignIn": "Sign in"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "usernameMin": "At least 3 characters.",
+      "passwordMin": "At least 8 characters.",
+      "invalidCredentials": "Wrong username or password.",
+      "usernameTaken": "That username already exists.",
+      "invalidData": "Please check the data you entered.",
+      "network": "Could not reach the server. Please try again.",
+      "generic": "An unexpected error occurred."
+    }
   }
 }

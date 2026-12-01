@@ -1,0 +1,8 @@
+@if (store.isSignedIn()) {
+  <div class="auth">
+    <button mat-stroked-button type="button" (click)="signOut()">
+      <mat-icon>logout</mat-icon>
+      {{ 'iam.signOut' | translate }}
+    </button>
+  </div>
+}

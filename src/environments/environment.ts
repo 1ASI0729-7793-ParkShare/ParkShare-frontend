@@ -1,6 +1,8 @@
 export const environment = {
   production: true,
   platformProviderApiBaseUrl: 'https://parkshare-platform.onrender.com/api/v1',
+  platformProviderSignInEndpointPath: '/tokens',
+  platformProviderSignUpEndpointPath: '/users',
   platformProviderProfilesEndpointPath: '/profiles',
   platformProviderVerificationDocumentsEndpointPath: '/verification-documents',
   platformProviderRatingsEndpointPath: '/ratings',

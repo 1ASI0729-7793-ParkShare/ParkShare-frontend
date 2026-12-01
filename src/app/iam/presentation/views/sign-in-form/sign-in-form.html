@@ -1,0 +1,43 @@
+<div class="iam-page">
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <div class="brand">
+        <span class="brand-logo">P</span>
+        <span class="brand-name">{{ 'app.title' | translate }}</span>
+      </div>
+      <h1>{{ 'iam.signIn.title' | translate }}</h1>
+      <p class="subtitle">{{ 'iam.signIn.subtitle' | translate }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.username' | translate }}</mat-label>
+          <input matInput formControlName="username" autocomplete="username" />
+          @if (form.controls.username.hasError('required')) {
+            <mat-error>{{ 'iam.errors.required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.password' | translate }}</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="current-password" />
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>{{ 'iam.errors.required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        @if (store.errorKey(); as key) {
+          <p class="error-banner" role="alert">{{ key | translate }}</p>
+        }
+
+        <button mat-flat-button type="submit" [disabled]="store.loading()">
+          {{ (store.loading() ? 'iam.signIn.loading' : 'iam.signIn.submit') | translate }}
+        </button>
+      </form>
+
+      <p class="switch">
+        {{ 'iam.signIn.noAccount' | translate }}
+        <a routerLink="/iam/sign-up">{{ 'iam.signIn.goSignUp' | translate }}</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

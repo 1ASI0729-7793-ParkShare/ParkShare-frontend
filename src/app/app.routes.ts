@@ -1,4 +1,7 @@
 import { Routes } from '@angular/router';
+import { iamGuard, roleGuard } from './iam/infrastructure/iam.guard';
+
+const iamRoutes = () => import('./iam/presentation/iam.routes').then((m) => m.iamRoutes);
 
 const reportAnalyticsRoutes = () =>
   import('./report-analytics/presentation/report-analytics.routes').then(
@@ -32,11 +35,12 @@ import { REPUTATION_NOTIFICATIONS_ROUTES }
 const paymentsRoutes = () =>
   import('./payments/presentation/payments.routes').then((m) => m.paymentsRoutes);
 
-export const routes: Routes = [
+const protectedRoutes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'driver/search' },
   ...REPUTATION_NOTIFICATIONS_ROUTES,
   {
     path: 'driver',
+    canActivate: [roleGuard('ROLE_DRIVER')],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'search' },
       { path: '', loadChildren: bookingDriverRoutes },
@@ -46,9 +50,10 @@ export const routes: Routes = [
   },
   {
     path: 'owner',
+    canActivate: [roleGuard('ROLE_OWNER')],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      { path: 'dashboard', loadChildren: reportAnalyticsRoutes },
+      { path: 'dashboard', canActivate: [roleGuard('ROLE_OWNER')], loadChildren: reportAnalyticsRoutes },
       { path: '', loadChildren: bookingOwnerRoutes },
       { path: '', loadChildren: incidentOwnerRoutes },
       { path: '', loadChildren: emergencyOwnerRoutes },
@@ -86,4 +91,10 @@ export const routes: Routes = [
   { path: 'parkings', pathMatch: 'full', redirectTo: 'owner/parking-spaces' },
   { path: 'earnings', pathMatch: 'full', redirectTo: 'owner/earnings' },
   { path: '**', redirectTo: 'driver/search' },
+];
+
+/** Public IAM routes plus every other route behind the sign-in guard. */
+export const routes: Routes = [
+  { path: 'iam', loadChildren: iamRoutes },
+  { path: '', canActivate: [iamGuard], children: protectedRoutes },
 ];
