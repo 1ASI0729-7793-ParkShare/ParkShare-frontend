@@ -12,8 +12,20 @@ import { Layout } from './shared/presentation/components/layout/layout';
 @Component({ template: '' })
 class EmptyRouteComponent {}
 
+const SESSION_KEY = 'parkshare.iam.session';
+
 describe('App', () => {
   beforeEach(async () => {
+    const payload = btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }));
+    localStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({
+        token: `header.${payload}.signature`,
+        id: 1,
+        username: 'daniela.rios',
+        roles: ['ROLE_DRIVER', 'ROLE_OWNER'],
+      }),
+    );
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -37,17 +49,20 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should render the shared layout with the illustrative driver', () => {
+  afterEach(() => localStorage.removeItem(SESSION_KEY));
+
+  it('should render the shared layout with the signed-in user', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(fixture.componentInstance).toBeTruthy();
     expect(compiled.querySelector('.brand-logo')?.textContent).toContain('P');
-    expect(compiled.querySelector('app-user-chip')?.textContent).toContain('Daniela Ríos');
+    expect(compiled.querySelector('app-user-chip')?.textContent).toContain('daniela.rios');
+    expect(compiled.querySelector('.avatar')?.textContent).toContain('DR');
   });
 
-  it('should expose the owner navigation and illustrative owner on owner routes', async () => {
+  it('should expose the owner navigation and signed-in user on owner routes', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
 
@@ -75,7 +90,7 @@ describe('App', () => {
       '/owner/incidents',
       '/owner/emergency',
     ]);
-    expect(userChip.displayName()).toBe('Carlos Mendoza');
+    expect(userChip.displayName()).toBe('daniela.rios');
   });
 });
 

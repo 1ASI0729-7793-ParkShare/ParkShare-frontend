@@ -1,4 +1,5 @@
-<div class="shell">
+<div class="shell" [class.auth]="authPage()">
+  @if (!authPage()) {
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-logo">P</span>
@@ -24,14 +25,21 @@
       }
     </mat-nav-list>
 
+    <div class="sidebar-account">
+      <ng-content select="[sidebar-bottom]" />
+    </div>
+
     <footer class="sidebar-footer">
       <span class="location">{{ 'layout.location' | translate }}</span>
       <span>{{ 'layout.copyright' | translate: { year: year } }}</span>
     </footer>
   </aside>
+  }
 
   <div class="main">
+    @if (!authPage()) {
     <header class="topbar">
+      @if (visibleRoles().length > 1) {
       <mat-button-toggle-group
         class="role-switch"
         [value]="currentRole()"
@@ -39,17 +47,18 @@
         appearance="standard"
         aria-label="Role"
       >
-        @for (item of roles; track item.role) {
+        @for (item of visibleRoles(); track item.role) {
           <mat-button-toggle [value]="item.role" (click)="selectRole(item)">
             {{ item.labelKey | translate }}
           </mat-button-toggle>
         }
       </mat-button-toggle-group>
+      }
 
       <span class="spacer"></span>
       <app-language-switcher />
-      <ng-content select="[topbar-end]" />
     </header>
+    }
 
     <main class="content">
       <router-outlet />

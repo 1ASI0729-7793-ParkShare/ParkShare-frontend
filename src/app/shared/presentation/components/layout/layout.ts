@@ -7,6 +7,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { NAV_OPTIONS, NavOption, RoleOption, ROLES, UserRole } from './navigation';
 import { NAV_BADGES } from './nav-badges';
+import { IamStore } from '../../../../iam/application/iam.store';
+import { IamRole } from '../../../../iam/domain/model/iam-roles';
 
 @Component({
   selector: 'app-layout',
@@ -30,8 +32,21 @@ import { NAV_BADGES } from './nav-badges';
 export class Layout {
   private readonly router = inject(Router);
   private readonly badges = inject(NAV_BADGES);
+  private readonly iam = inject(IamStore);
   protected readonly roles = ROLES;
   protected readonly year = new Date().getFullYear();
+
+  /** The IAM screens (sign-in / sign-up) render without sidebar or top bar. */
+  protected authPage(): boolean {
+    return this.router.url.startsWith('/iam');
+  }
+
+  /** Role switches the signed-in account is allowed to use. */
+  protected visibleRoles(): RoleOption[] {
+    return this.roles.filter((item) =>
+      this.iam.hasRole((item.role === 'owner' ? 'ROLE_OWNER' : 'ROLE_DRIVER') as IamRole),
+    );
+  }
 
   protected currentRole(): UserRole {
     return this.router.url.startsWith('/owner') ? 'owner' : 'driver';

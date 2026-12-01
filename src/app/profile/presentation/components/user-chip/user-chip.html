@@ -1,17 +1,10 @@
-<div class="user-info">
-  <span class="user-name">{{ displayName() }}</span>
-  <span class="user-status">
-    <span class="dot"></span>
-    @if (isOwner()) {
-      {{ 'profile.userChip.ownerStatus' | translate }}
-    } @else if (store.profile()) {
-      {{
-        'profile.userChip.verifiedDocuments'
-          | translate: { verified: store.verifiedCount(), total: store.documentCount() }
-      }}
-    } @else {
-      {{ 'profile.userChip.driverStatus' | translate }}
-    }
-  </span>
-</div>
-<div class="avatar">{{ initials() }}</div>
+@if (iam.isSignedIn()) {
+  <div class="avatar">{{ initials() }}</div>
+  <div class="user-info">
+    <span class="user-name">{{ displayName() }}</span>
+    <span class="user-status">
+      <span class="dot"></span>
+      {{ (isOwner() ? 'roles.owner' : 'roles.driver') | translate }}
+    </span>
+  </div>
+}
