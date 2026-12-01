@@ -1,5 +1,5 @@
-import { InjectionToken } from '@angular/core';
-import { CURRENT_OWNER_ID } from '../../shared/domain/model/current-user';
+import { inject, InjectionToken } from '@angular/core';
+import { IamStore } from '../../iam/application/iam.store';
 import { Observable } from 'rxjs';
 import { AvailabilityPeriod } from '../domain/model/availability-period.entity';
 import {
@@ -38,7 +38,7 @@ export abstract class ParkingSpaceRepository {
   ): Observable<ParkingSpace>;
 }
 
-/** Integration seam: Identity & Access will provide the authenticated owner's id. */
+/** Id of the signed-in account acting as owner, provided by Identity & Access. */
 export const PARKING_SPACE_OWNER_ID = new InjectionToken<number>('PARKING_SPACE_OWNER_ID', {
-  factory: () => CURRENT_OWNER_ID,
+  factory: () => inject(IamStore).currentOwnerId(),
 });

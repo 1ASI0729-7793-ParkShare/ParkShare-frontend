@@ -30,6 +30,18 @@ Third delivery: the Angular frontend is now linked to the ParkShare Spring Boot 
 - Removed client-side dashboard calculation (`OwnerListing` entity, owner listings and bookings endpoints, assembler and response) now that the backend computes the dashboard.
 - Local mock data in `db.json` is no longer used by the default configuration.
 
+## [Unreleased]
+
+### Added
+- **IAM bounded context**: sign-in and sign-up views (`/iam/sign-in`, `/iam/sign-up`), `IamStore` with a persisted session (token, user id, username, roles), bearer-token interceptor limited to the ParkShare API (closes the session on 401), `iamGuard` and `roleGuard`, and a sign-out button in the top bar. Connects to `POST /users` and `POST /tokens` of the backend.
+- **Internationalization**: `iam` translations in `en.json` and `es.json`.
+- **Account–profile link**: the sign-in response carries `profileId`; owner and driver views use the signed-in account's profile instead of the fixed demo ids (`IamStore.currentOwnerId` / `currentDriverId`). The page reloads on sign-in and sign-out so no data of the previous account remains.
+- **User chip**: shows the signed-in username, its role and the initials of the username.
+
+### Changed
+- **Routing**: every route except `/iam/**` now requires a session; `/driver` and `/owner` require the matching role (ADMIN passes).
+- **Layout**: the role switch only shows the roles of the signed-in account, and the sidebar/top bar are hidden on the IAM screens.
+
 ## [2.0.0] - 2026-10-11
 
 Second delivery: the frontend consumes a fake API deployed on Render and the safety bounded contexts are added.

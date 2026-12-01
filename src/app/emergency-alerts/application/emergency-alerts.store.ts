@@ -2,7 +2,7 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { retry } from 'rxjs';
 import { BookingStore } from '../../booking/application/booking.store';
-import { CURRENT_OWNER_ID } from '../../booking/domain/model/booking-types';
+import { IamStore } from '../../iam/application/iam.store';
 import { ParkingListing } from '../../booking/domain/model/parking-listing.entity';
 import { EmergencyKind, LocationSource } from '../domain/model/emergency-types';
 import { EmergencyAlert } from '../domain/model/emergency-alert.entity';
@@ -22,6 +22,7 @@ export interface EmergencyDraft {
 export class EmergencyAlertsStore {
   private readonly service = inject(EmergencyAlertsService);
   private readonly bookingStore = inject(BookingStore);
+  private readonly iam = inject(IamStore);
 
   private readonly alertsSignal = signal<EmergencyAlert[]>([]);
   private readonly loadingSignal = signal<boolean>(false);
@@ -35,7 +36,7 @@ export class EmergencyAlertsStore {
 
   readonly ownerAlerts = computed(() =>
     this.alertsSignal()
-      .filter((a) => a.ownerId === CURRENT_OWNER_ID)
+      .filter((a) => a.ownerId === this.iam.currentOwnerId())
       .sort((a, b) => Number(b.isActive) - Number(a.isActive) || b.createdAt.localeCompare(a.createdAt)),
   );
   readonly activeCount = computed(() => this.ownerAlerts().filter((a) => a.isActive).length);
@@ -58,7 +59,7 @@ export class EmergencyAlertsStore {
     let alert: EmergencyAlert;
     try {
       alert = EmergencyAlert.raise({
-        ownerId: CURRENT_OWNER_ID,
+        ownerId: this.iam.currentOwnerId(),
         parkingListingId: draft.listing?.id ?? null,
         spaceName: draft.listing?.name ?? '',
         kind: draft.kind,

@@ -1,9 +1,9 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { retry } from 'rxjs';
+import { IamStore } from '../../iam/application/iam.store';
 import { ProfileStore } from '../../profile/application/profile.store';
 import {
-  CURRENT_OWNER_ID,
   DEFAULT_DISTRICT,
   DEFAULT_MAX_HOURLY_RATE,
   DEFAULT_RESERVATION_HOURS,
@@ -35,6 +35,7 @@ const normalize = (text: string): string =>
 export class BookingStore {
   private readonly bookingService = inject(BookingService);
   private readonly profileStore = inject(ProfileStore);
+  private readonly iam = inject(IamStore);
 
   private readonly listingsSignal = signal<ParkingListing[]>([]);
   private readonly reservationsSignal = signal<Reservation[]>([]);
@@ -49,7 +50,7 @@ export class BookingStore {
   /** Every parking space, regardless of the active search filters. */
   readonly listings = this.listingsSignal.asReadonly();
   readonly ownerListings = computed(() =>
-    this.listingsSignal().filter((listing) => listing.ownerId === CURRENT_OWNER_ID),
+    this.listingsSignal().filter((listing) => listing.ownerId === this.iam.currentOwnerId()),
   );
   readonly loading = this.loadingSignal.asReadonly();
   readonly error = this.errorSignal.asReadonly();
@@ -87,7 +88,7 @@ export class BookingStore {
 
   readonly ownerReservations = computed(() =>
     this.reservationsSignal()
-      .filter((r) => r.ownerId === CURRENT_OWNER_ID)
+      .filter((r) => r.ownerId === this.iam.currentOwnerId())
       .sort(
         (a, b) =>
           OWNER_STATUS_ORDER.indexOf(a.status) - OWNER_STATUS_ORDER.indexOf(b.status) ||

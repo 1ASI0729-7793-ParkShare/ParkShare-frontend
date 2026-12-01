@@ -1,5 +1,5 @@
 import { TranslatePipe } from '@ngx-translate/core';
-import { CURRENT_OWNER_ID } from '../../../../shared/domain/model/current-user';
+import { IamStore } from '../../../../iam/application/iam.store';
 import { Component, inject, OnInit } from '@angular/core';
 import { PaymentsStore } from '../../../application/payments.store';
 import { BalanceCard } from '../../components/balance-card/balance-card';
@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
 export class OwnerPayouts implements OnInit {
   protected readonly store = inject(PaymentsStore);
 
-  private readonly ownerId = CURRENT_OWNER_ID;
+  private readonly ownerId = inject(IamStore).currentOwnerId();
 
   ngOnInit(): void {
     this.store.loadOwnerIncome(this.ownerId);

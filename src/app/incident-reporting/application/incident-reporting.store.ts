@@ -2,7 +2,7 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { retry } from 'rxjs';
 import { BookingStore } from '../../booking/application/booking.store';
-import { CURRENT_OWNER_ID } from '../../booking/domain/model/booking-types';
+import { IamStore } from '../../iam/application/iam.store';
 import { ParkingListing } from '../../booking/domain/model/parking-listing.entity';
 import { ProfileStore } from '../../profile/application/profile.store';
 import { Incident } from '../domain/model/incident.entity';
@@ -22,6 +22,7 @@ export interface IncidentDraft {
 export class IncidentReportingStore {
   private readonly service = inject(IncidentReportingService);
   private readonly profileStore = inject(ProfileStore);
+  private readonly iam = inject(IamStore);
   private readonly bookingStore = inject(BookingStore);
 
   private readonly incidentsSignal = signal<Incident[]>([]);
@@ -48,7 +49,7 @@ export class IncidentReportingStore {
 
   readonly ownerIncidents = computed(() =>
     this.incidentsSignal()
-      .filter((i) => i.ownerId === CURRENT_OWNER_ID)
+      .filter((i) => i.ownerId === this.iam.currentOwnerId())
       .sort(
         (a, b) =>
           Number(a.isResolved) - Number(b.isResolved) || b.createdAt.localeCompare(a.createdAt),
