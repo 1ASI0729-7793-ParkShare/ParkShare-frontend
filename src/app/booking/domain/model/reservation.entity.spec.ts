@@ -19,14 +19,20 @@ describe('Reservation', () => {
     const end = new Date('2026-10-08T16:30:00.000Z');
     const done = confirmed().start(start).finish(end);
     expect(done.status).toBe('completed');
-    expect(done.totalCost).toBe(9);
-    expect(done.costAt(new Date('2026-10-09T00:00:00.000Z'))).toBe(9);
+    expect(done.totalCost).toBe(12);
+    expect(done.costAt(new Date('2026-10-09T00:00:00.000Z'))).toBe(12);
   });
 
-  it('should charge proportionally while in use', () => {
+  it('should charge per hour or fraction while in use', () => {
     const started = new Date('2026-10-08T15:00:00.000Z');
     const inUse = confirmed().start(started);
-    expect(inUse.costAt(new Date(started.getTime() + 74 * 60 * 1000))).toBe(7.4);
+    const at = (minutes: number) => inUse.costAt(new Date(started.getTime() + minutes * 60 * 1000));
+    expect(at(0)).toBe(6);
+    expect(at(1)).toBe(6);
+    expect(at(60)).toBe(6);
+    expect(at(61)).toBe(12);
+    expect(at(74)).toBe(12);
+    expect(at(121)).toBe(18);
   });
 
   it('should let the driver cancel only before the stay starts', () => {

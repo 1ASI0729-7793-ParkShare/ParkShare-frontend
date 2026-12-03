@@ -105,9 +105,15 @@ export class Reservation implements BaseEntity {
     return Math.max(0, end.getTime() - new Date(this.startedAt).getTime());
   }
 
-  /** Cost accumulated as of `now`, charged proportionally to the time parked. */
+  /**
+   * Cost accumulated as of `now`. Charged per hour or fraction: it starts at one full
+   * hourly rate as soon as the stay begins and grows by another rate each time a new
+   * hour is entered (S/ 7 → S/ 14 after the first hour, and so on).
+   */
   costAt(now: Date): number {
-    return roundMoney((this.elapsedMsAt(now) / MS_PER_HOUR) * this.hourlyRate);
+    if (!this.startedAt) return 0;
+    const hoursCharged = Math.max(1, Math.ceil(this.elapsedMsAt(now) / MS_PER_HOUR));
+    return roundMoney(hoursCharged * this.hourlyRate);
   }
 
   /** Whether the driver can still cancel (it has not started yet). */
