@@ -84,3 +84,10 @@
   color: var(--mat-sys-on-surface-variant);
 }
 .empty mat-icon { width: 40px; height: 40px; font-size: 40px; }
+
+.foot-actions { display: flex; align-items: center; gap: 12px; }
+
+.cancel {
+  --mat-button-outlined-label-text-color: var(--mat-sys-error);
+  --mat-button-outlined-outline-color: var(--mat-sys-error);
+}

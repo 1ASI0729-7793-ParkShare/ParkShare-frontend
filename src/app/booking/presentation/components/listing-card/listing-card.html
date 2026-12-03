@@ -7,9 +7,17 @@
     </div>
     <p class="address">{{ listing().address }}, {{ listing().district }}</p>
     <div class="tags">
-      <span [class]="'tag availability-' + listing().availability">
-        {{ 'booking.search.availability.' + listing().availability | translate }}
-      </span>
+      @if (listing().availability !== 'available') {
+        <span class="tag availability-occupied">
+          {{ 'booking.search.availability.occupied' | translate }}
+        </span>
+      } @else if (listing().isFull) {
+        <span class="tag spaces spaces-full">{{ 'booking.search.full' | translate }}</span>
+      } @else {
+        <span class="tag spaces availability-available">
+          {{ 'booking.search.spaces' | translate: {available: listing().availableSpaces, capacity: listing().capacity} }}
+        </span>
+      }
       @if (listing().covered) {
         <span class="tag">{{ 'booking.search.covered' | translate }}</span>
       }

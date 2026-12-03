@@ -15,6 +15,8 @@ export class ParkingListing implements BaseEntity {
   #availability: ListingAvailability;
   #latitude: number;
   #longitude: number;
+  #capacity: number;
+  #availableSpaces: number;
 
   constructor(props: {
     id: number;
@@ -29,6 +31,10 @@ export class ParkingListing implements BaseEntity {
     availability: ListingAvailability;
     latitude: number;
     longitude: number;
+    /** Total spaces of the listing (defaults to a single space). */
+    capacity?: number;
+    /** Spaces not held by an active reservation right now. */
+    availableSpaces?: number;
   }) {
     this.#id = props.id;
     this.#ownerId = props.ownerId;
@@ -42,6 +48,11 @@ export class ParkingListing implements BaseEntity {
     this.#availability = props.availability;
     this.#latitude = props.latitude;
     this.#longitude = props.longitude;
+    this.#capacity = Math.max(1, props.capacity ?? 1);
+    this.#availableSpaces = Math.min(
+      this.#capacity,
+      Math.max(0, props.availableSpaces ?? (props.availability === 'available' ? this.#capacity : 0)),
+    );
   }
 
   get id(): number {
@@ -81,7 +92,20 @@ export class ParkingListing implements BaseEntity {
     return this.#longitude;
   }
 
+  get capacity(): number {
+    return this.#capacity;
+  }
+  get availableSpaces(): number {
+    return this.#availableSpaces;
+  }
+
+  /** Every space is held by an active reservation. */
+  get isFull(): boolean {
+    return this.#availableSpaces === 0;
+  }
+
+  /** Published by the owner and with at least one free space. */
   get isAvailable(): boolean {
-    return this.#availability === 'available';
+    return this.#availability === 'available' && !this.isFull;
   }
 }

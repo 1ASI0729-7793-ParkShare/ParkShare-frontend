@@ -24,6 +24,8 @@ export class ParkingListingAssembler implements BaseAssembler<
       availability: resource.availability,
       latitude: resource.latitude,
       longitude: resource.longitude,
+      capacity: resource.capacity,
+      availableSpaces: resource.availableSpaces,
     });
 
   toResourceFromEntity = (entity: ParkingListing): ParkingListingResource => ({
@@ -39,5 +41,7 @@ export class ParkingListingAssembler implements BaseAssembler<
     availability: entity.availability,
     latitude: entity.latitude,
     longitude: entity.longitude,
+    capacity: entity.capacity,
+    availableSpaces: entity.availableSpaces,
   });
 }

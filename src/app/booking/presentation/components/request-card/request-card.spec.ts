@@ -29,25 +29,19 @@ describe('RequestCard', () => {
   );
 
   it('should show the amount the owner will receive', async () => {
-    await create('requested');
+    await create('confirmed');
     expect(fixture.nativeElement.textContent).toContain('S/ 18.00');
   });
 
-  it('should offer accept and reject while the request is pending', async () => {
-    await create('requested');
-    const accepted: Reservation[] = [];
-    const rejected: Reservation[] = [];
-    fixture.componentInstance.accepted.subscribe((r) => accepted.push(r));
-    fixture.componentInstance.rejected.subscribe((r) => rejected.push(r));
-    const [reject, accept] = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
-    reject.click();
-    accept.click();
-    expect(rejected.length).toBe(1);
-    expect(accepted.length).toBe(1);
-  });
-
-  it('should offer no actions once the request was handled', async () => {
+  it('should only inform the owner: there is nothing to accept or reject', async () => {
     await create('confirmed');
     expect(fixture.nativeElement.querySelectorAll('button').length).toBe(0);
+    expect(fixture.nativeElement.textContent).toContain('booking.requests.notice.confirmed');
+  });
+
+  it('should tell the owner when the driver cancelled', async () => {
+    await create('cancelled');
+    expect(fixture.nativeElement.querySelectorAll('button').length).toBe(0);
+    expect(fixture.nativeElement.textContent).toContain('booking.requests.notice.cancelled');
   });
 });

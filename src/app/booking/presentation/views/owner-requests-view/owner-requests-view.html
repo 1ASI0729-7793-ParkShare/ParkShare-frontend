@@ -7,7 +7,7 @@
 
 <div class="list">
   @for (reservation of store.ownerReservations(); track reservation.id) {
-    <app-request-card [reservation]="reservation" (accepted)="onAccepted($event)" (rejected)="onRejected($event)"/>
+    <app-request-card [reservation]="reservation"/>
   } @empty {
     @if (store.loading()) {
       <mat-spinner diameter="40"/>

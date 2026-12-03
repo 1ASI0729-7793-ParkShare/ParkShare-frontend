@@ -2,10 +2,9 @@ import { Component, inject } from '@angular/core';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BookingStore } from '../../../application/booking.store';
-import { Reservation } from '../../../domain/model/reservation.entity';
 import { RequestCard } from '../../components/request-card/request-card';
 
-/** Owner view: reservation requests from drivers waiting for an answer. */
+/** Owner view: reservations drivers made on the owner's spaces (notifications, nothing to approve). */
 @Component({
   selector: 'app-owner-requests-view',
   imports: [RequestCard, MatProgressSpinner, TranslatePipe],
@@ -14,12 +13,4 @@ import { RequestCard } from '../../components/request-card/request-card';
 })
 export class OwnerRequestsView {
   protected readonly store = inject(BookingStore);
-
-  protected onAccepted(reservation: Reservation): void {
-    this.store.acceptRequest(reservation);
-  }
-
-  protected onRejected(reservation: Reservation): void {
-    this.store.rejectRequest(reservation);
-  }
 }

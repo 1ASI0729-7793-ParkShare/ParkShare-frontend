@@ -28,7 +28,7 @@
   [attr.aria-label]="'booking.history.filter' | translate">
   <mat-button-toggle value="all">{{ 'booking.history.all' | translate }}</mat-button-toggle>
   <mat-button-toggle value="completed">{{ 'booking.status.completed' | translate }}</mat-button-toggle>
-  <mat-button-toggle value="rejected">{{ 'booking.status.rejected' | translate }}</mat-button-toggle>
+  <mat-button-toggle value="cancelled">{{ 'booking.status.cancelled' | translate }}</mat-button-toggle>
 </mat-button-toggle-group>
 
 @if (visible().length === 0) {
@@ -44,8 +44,8 @@
     @for (reservation of visible(); track reservation.id) {
       <mat-card appearance="outlined">
         <mat-card-content class="item">
-          <div class="item-icon" [class.rejected]="reservation.status === 'rejected'">
-            <mat-icon>{{ reservation.status === 'rejected' ? 'block' : 'check_circle' }}</mat-icon>
+          <div class="item-icon" [class.rejected]="isVoid(reservation)">
+            <mat-icon>{{ isVoid(reservation) ? 'block' : 'check_circle' }}</mat-icon>
           </div>
           <div class="item-main">
             <span class="item-name">{{ reservation.spaceName }}</span>
@@ -56,7 +56,7 @@
             </span>
           </div>
           <div class="item-side">
-            <span class="status" [class.rejected]="reservation.status === 'rejected'">
+            <span class="status" [class.rejected]="isVoid(reservation)">
               {{ 'booking.status.' + reservation.status | translate }}
             </span>
             @if (reservation.status === 'completed') {

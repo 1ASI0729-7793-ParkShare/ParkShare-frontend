@@ -1,15 +1,14 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { MatButton } from '@angular/material/button';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Reservation } from '../../../domain/model/reservation.entity';
 import { formatClock, formatShortDate, relativeDay } from '../../utils/day-time';
 
-/** A reservation as seen by the owner, with accept/reject while it is still pending. */
+/** A reservation as seen by the owner: informational only, there is nothing to approve. */
 @Component({
   selector: 'app-request-card',
-  imports: [DecimalPipe, MatCard, MatCardContent, MatButton, TranslatePipe],
+  imports: [DecimalPipe, MatCard, MatCardContent, TranslatePipe],
   templateUrl: './request-card.html',
   styleUrl: './request-card.css',
 })
@@ -17,8 +16,6 @@ export class RequestCard {
   private readonly translate = inject(TranslateService);
 
   readonly reservation = input.required<Reservation>();
-  readonly accepted = output<Reservation>();
-  readonly rejected = output<Reservation>();
 
   protected readonly initials = computed(() =>
     this.reservation()

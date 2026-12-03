@@ -16,7 +16,7 @@
     },
     "owner": {
       "dashboard": "Panel de control",
-      "requests": "Solicitudes",
+      "requests": "Reservas recibidas",
       "parkingSpaces": "Mis cocheras",
       "earnings": "Mis ingresos",
       "payments": "Mis ingresos",
@@ -245,10 +245,12 @@
       "confirmed": "Confirmada",
       "in-use": "En uso",
       "completed": "Finalizada",
-      "rejected": "Rechazada"
+      "rejected": "Rechazada",
+      "cancelled": "Cancelada"
     },
     "errors": {
-      "generic": "Ocurrió un error. Inténtalo de nuevo."
+      "generic": "Ocurrió un error. Inténtalo de nuevo.",
+      "noSpaces": "Esta cochera se quedó sin espacios libres. Elige otra."
     },
     "search": {
       "title": "Buscar cochera",
@@ -269,15 +271,17 @@
       "reserve": "Reservar",
       "legendOccupied": "Ocupada / Reservada",
       "mapLabel": "Mapa de cocheras",
-      "activeReservationHint": "Ya tienes una reserva activa. Finalízala para reservar otra cochera."
+      "activeReservationHint": "Ya tienes una reserva activa. Finalízala para reservar otra cochera.",
+      "spaces": "{{available}} de {{capacity}} espacios libres",
+      "full": "Sin espacios libres"
     },
     "reservation": {
       "title": "Mi reserva",
       "subtitle": "Sigue el estado de tu estacionamiento activo",
       "id": "Reserva ID",
       "serviceStatus": "Estado del servicio",
-      "waitingOwner": "Esperando la respuesta del propietario. Te avisaremos cuando confirme tu reserva.",
-      "confirmedHint": "Tu reserva fue confirmada. Inicia tu estacionamiento al llegar a la cochera.",
+      "waitingOwner": "Tu reserva fue registrada. Puedes iniciar tu estacionamiento al llegar a la cochera.",
+      "confirmedHint": "Tu reserva está confirmada y el propietario ya fue avisado. Inicia tu estacionamiento al llegar o cancélala si ya no la necesitas.",
       "elapsed": "Tiempo transcurrido",
       "startedAt": "Iniciado {{day}} a las {{time}}",
       "accumulatedCost": "Costo acumulado",
@@ -287,21 +291,28 @@
       "finish": "Marcar salida y pagar",
       "paid": "Salida registrada. Total a pagar: S/ {{amount}}",
       "empty": "No tienes una reserva activa.",
-      "findParking": "Buscar cochera"
+      "findParking": "Buscar cochera",
+      "cancel": "Cancelar reserva",
+      "cancelled": "Reserva cancelada. El espacio quedó libre."
     },
     "requests": {
-      "title": "Solicitudes de reserva",
-      "subtitle": "Responde a los conductores que desean usar tus cocheras",
+      "title": "Reservas recibidas",
+      "subtitle": "Te avisamos cuando un vehículo reserva uno de tus espacios. Las reservas se confirman solas, no necesitas aprobarlas",
       "reservationCode": "Reserva {{code}}",
       "space": "Cochera",
       "entry": "Entrada y tiempo",
       "rate": "Tarifa",
       "perHour": "S/ {{amount}} / hora",
       "youReceive": "Recibirás",
-      "accept": "Aceptar reserva",
-      "reject": "Rechazar",
-      "noActionRequired": "Acción no requerida",
-      "empty": "Aún no tienes solicitudes de reserva."
+      "empty": "Aún no tienes solicitudes de reserva.",
+      "notice": {
+        "requested": "Un vehículo reservó este espacio",
+        "confirmed": "Un vehículo reservó este espacio",
+        "in-use": "El vehículo está estacionado",
+        "completed": "Estadía finalizada",
+        "cancelled": "El conductor canceló la reserva",
+        "rejected": "Reserva rechazada"
+      }
     },
     "history": {
       "title": "Historial",
@@ -362,7 +373,8 @@
       "confirmed": "Confirmada",
       "in-use": "En uso",
       "completed": "Finalizada",
-      "rejected": "Rechazada"
+      "rejected": "Rechazada",
+      "cancelled": "Cancelada"
     }
   },
   "incidents": {

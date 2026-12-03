@@ -36,16 +36,7 @@
       </dl>
 
       <div class="actions">
-        @if (reservation().status === 'requested') {
-          <button mat-flat-button type="button" class="reject" (click)="rejected.emit(reservation())">
-            {{ 'booking.requests.reject' | translate }}
-          </button>
-          <button mat-flat-button type="button" (click)="accepted.emit(reservation())">
-            {{ 'booking.requests.accept' | translate }}
-          </button>
-        } @else {
-          <span class="no-action">{{ 'booking.requests.noActionRequired' | translate }}</span>
-        }
+        <span class="no-action">{{ 'booking.requests.notice.' + reservation().status | translate }}</span>
       </div>
     </div>
   </mat-card-content>

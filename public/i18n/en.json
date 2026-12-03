@@ -16,7 +16,7 @@
     },
     "owner": {
       "dashboard": "Dashboard",
-      "requests": "Requests",
+      "requests": "Received reservations",
       "parkingSpaces": "My parking spaces",
       "earnings": "My earnings",
       "payments": "My income",
@@ -245,10 +245,12 @@
       "confirmed": "Confirmed",
       "in-use": "In use",
       "completed": "Completed",
-      "rejected": "Rejected"
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
     },
     "errors": {
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "noSpaces": "This parking space has no free spaces left. Please choose another one."
     },
     "search": {
       "title": "Find parking",
@@ -269,15 +271,17 @@
       "reserve": "Book",
       "legendOccupied": "Occupied / Reserved",
       "mapLabel": "Parking spaces map",
-      "activeReservationHint": "You already have an active reservation. Finish it to book another space."
+      "activeReservationHint": "You already have an active reservation. Finish it to book another space.",
+      "spaces": "{{available}} of {{capacity}} spaces free",
+      "full": "No free spaces"
     },
     "reservation": {
       "title": "My reservation",
       "subtitle": "Track the status of your active parking",
       "id": "Reservation ID",
       "serviceStatus": "Service status",
-      "waitingOwner": "Waiting for the owner's answer. We'll let you know once they confirm your reservation.",
-      "confirmedHint": "Your reservation was confirmed. Start your parking when you arrive at the space.",
+      "waitingOwner": "Your reservation was registered. Start your parking when you arrive at the space.",
+      "confirmedHint": "Your reservation is confirmed and the owner was notified. Start your parking when you arrive, or cancel it if you no longer need it.",
       "elapsed": "Elapsed time",
       "startedAt": "Started {{day}} at {{time}}",
       "accumulatedCost": "Accumulated cost",
@@ -287,21 +291,28 @@
       "finish": "Mark exit and pay",
       "paid": "Exit registered. Total to pay: S/ {{amount}}",
       "empty": "You have no active reservation.",
-      "findParking": "Find parking"
+      "findParking": "Find parking",
+      "cancel": "Cancel reservation",
+      "cancelled": "Reservation cancelled. The space is free again."
     },
     "requests": {
-      "title": "Reservation requests",
-      "subtitle": "Respond to drivers who want to use your parking spaces",
+      "title": "Received reservations",
+      "subtitle": "We let you know when a vehicle books one of your spaces. Reservations are confirmed automatically, you don't need to approve them",
       "reservationCode": "Reservation {{code}}",
       "space": "Parking space",
       "entry": "Entry & time",
       "rate": "Rate",
       "perHour": "S/ {{amount}} / hour",
       "youReceive": "You'll receive",
-      "accept": "Accept reservation",
-      "reject": "Reject",
-      "noActionRequired": "No action required",
-      "empty": "You have no reservation requests yet."
+      "empty": "You have no reservation requests yet.",
+      "notice": {
+        "requested": "A vehicle booked this space",
+        "confirmed": "A vehicle booked this space",
+        "in-use": "The vehicle is parked",
+        "completed": "Stay finished",
+        "cancelled": "The driver cancelled the reservation",
+        "rejected": "Reservation rejected"
+      }
     },
     "history": {
       "title": "History",
@@ -362,7 +373,8 @@
       "confirmed": "Confirmed",
       "in-use": "In use",
       "completed": "Completed",
-      "rejected": "Rejected"
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
     }
   },
   "incidents": {

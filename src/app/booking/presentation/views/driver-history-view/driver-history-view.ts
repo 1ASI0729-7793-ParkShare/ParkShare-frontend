@@ -10,9 +10,9 @@ import { BookingStore } from '../../../application/booking.store';
 import { Reservation } from '../../../domain/model/reservation.entity';
 import { formatClock, formatShortDate } from '../../utils/day-time';
 
-type HistoryFilter = 'all' | 'completed' | 'rejected';
+type HistoryFilter = 'all' | 'completed' | 'cancelled';
 
-/** Driver view: every past reservation (finished or rejected) with what was paid. */
+/** Driver view: every past reservation (finished or cancelled) with what was paid. */
 @Component({
   selector: 'app-driver-history-view',
   imports: [
@@ -57,6 +57,11 @@ export class DriverHistoryView {
       .filter((r) => r.status === 'completed')
       .reduce((sum, r) => sum + this.hoursOf(r), 0),
   );
+
+  /** Reservations that never took place (cancelled, or rejected before the automatic confirmation). */
+  protected isVoid(reservation: Reservation): boolean {
+    return reservation.status === 'cancelled' || reservation.status === 'rejected';
+  }
 
   protected setFilter(value: HistoryFilter): void {
     this.filter.set(value);

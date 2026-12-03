@@ -70,6 +70,14 @@ export class DriverReservationView {
     this.store.startParking(reservation);
   }
 
+  protected onCancel(reservation: Reservation): void {
+    this.store.cancelReservation(reservation, () =>
+      this.snackBar.open(this.translate.instant('booking.reservation.cancelled'), undefined, {
+        duration: SNACKBAR_DURATION_MS,
+      }),
+    );
+  }
+
   protected onFinish(reservation: Reservation): void {
     this.store.finishParking(reservation, (completed) =>
       this.snackBar.open(

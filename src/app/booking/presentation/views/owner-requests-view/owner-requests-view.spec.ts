@@ -9,7 +9,7 @@ const requested = new Reservation({
   id: 2039, parkingListingId: 1, ownerId: 1, driverId: 1, driverName: 'Daniela Ríos',
   vehiclePlate: 'BXQ-418', vehicleModel: 'Toyota Yaris', spaceName: 'Estacionamiento techado Larco',
   spaceAddress: 'Av. Larco 841, Miraflores', hourlyRate: 6, plannedEntry: new Date().toISOString(),
-  plannedHours: 3, status: 'requested', startedAt: null, endedAt: null, totalCost: null,
+  plannedHours: 3, status: 'confirmed', startedAt: null, endedAt: null, totalCost: null,
 });
 
 describe('OwnerRequestsView', () => {
@@ -18,8 +18,6 @@ describe('OwnerRequestsView', () => {
     ownerReservations: signal([requested]),
     error: signal(null),
     loading: signal(false),
-    acceptRequest: vi.fn(),
-    rejectRequest: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -32,15 +30,8 @@ describe('OwnerRequestsView', () => {
     await fixture.whenStable();
   });
 
-  it('should accept a request through the store', () => {
-    const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
-    buttons[1].click();
-    expect(store.acceptRequest).toHaveBeenCalledWith(requested);
-  });
-
-  it('should reject a request through the store', () => {
-    const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
-    buttons[0].click();
-    expect(store.rejectRequest).toHaveBeenCalledWith(requested);
+  it('should list the reservation without asking the owner to decide', () => {
+    expect(fixture.nativeElement.textContent).toContain('Daniela Ríos');
+    expect(fixture.nativeElement.querySelectorAll('button').length).toBe(0);
   });
 });

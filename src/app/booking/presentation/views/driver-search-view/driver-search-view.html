@@ -4,7 +4,9 @@
 <app-search-filters [criteria]="store.criteria()" [vehicles]="vehicles()" (searchSubmitted)="onSearch($event)"/>
 
 @if (store.error()) {
-  <p class="error">{{ 'booking.errors.generic' | translate }}</p>
+  <p class="error">
+    {{ (store.error() === 'no-spaces' ? 'booking.errors.noSpaces' : 'booking.errors.generic') | translate }}
+  </p>
 }
 
 <section class="results">

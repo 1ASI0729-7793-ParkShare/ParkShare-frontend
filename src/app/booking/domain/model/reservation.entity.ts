@@ -24,7 +24,8 @@ export interface ReservationProps {
 
 /**
  * A driver's booking of a parking space. Lifecycle:
- * requested → confirmed → in-use → completed, or requested → rejected.
+ * confirmed (automatically, when booked) → in-use → completed. The driver can cancel
+ * it while it has not started. The owner is only notified, never asked to approve.
  * Entities are immutable: each transition returns a new reservation.
  */
 export class Reservation implements BaseEntity {
@@ -109,25 +110,26 @@ export class Reservation implements BaseEntity {
     return roundMoney((this.elapsedMsAt(now) / MS_PER_HOUR) * this.hourlyRate);
   }
 
-  accept(): Reservation {
-    this.#assertStatus('requested', 'accept');
-    return this.#with({ status: 'confirmed' });
+  /** Whether the driver can still cancel (it has not started yet). */
+  get canCancel(): boolean {
+    return this.status === 'requested' || this.status === 'confirmed';
   }
 
-  reject(): Reservation {
-    this.#assertStatus('requested', 'reject');
-    return this.#with({ status: 'rejected' });
+  /** The driver gives the space back before arriving. */
+  cancel(): Reservation {
+    this.#assertStatus(['requested', 'confirmed'], 'cancel');
+    return this.#with({ status: 'cancelled' });
   }
 
   /** The driver arrives and the meter starts. */
   start(now: Date): Reservation {
-    this.#assertStatus('confirmed', 'start');
+    this.#assertStatus(['requested', 'confirmed'], 'start');
     return this.#with({ status: 'in-use', startedAt: now.toISOString() });
   }
 
   /** The driver leaves; the final cost is fixed at this moment. */
   finish(now: Date): Reservation {
-    this.#assertStatus('in-use', 'finish');
+    this.#assertStatus(['in-use'], 'finish');
     const finished = this.#with({ endedAt: now.toISOString() });
     return finished.#with({ status: 'completed', totalCost: finished.costAt(now) });
   }
@@ -136,8 +138,8 @@ export class Reservation implements BaseEntity {
     return new Reservation({ ...this.#props, ...patch });
   }
 
-  #assertStatus(expected: ReservationStatus, action: string): void {
-    if (this.status !== expected) {
+  #assertStatus(expected: readonly ReservationStatus[], action: string): void {
+    if (!expected.includes(this.status)) {
       throw new Error(`Cannot ${action} reservation ${this.code} while it is ${this.status}`);
     }
   }

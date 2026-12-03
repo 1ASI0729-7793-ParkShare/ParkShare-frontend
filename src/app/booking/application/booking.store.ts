@@ -7,21 +7,14 @@ import {
   DEFAULT_DISTRICT,
   DEFAULT_MAX_HOURLY_RATE,
   DEFAULT_RESERVATION_HOURS,
-  ReservationStatus,
   SearchCriteria,
 } from '../domain/model/booking-types';
 import { ParkingListing } from '../domain/model/parking-listing.entity';
 import { Reservation } from '../domain/model/reservation.entity';
 import { BookingService } from '../infrastructure/booking.service';
 
-/** Order in which the owner sees requests: what needs a decision comes first. */
-const OWNER_STATUS_ORDER: readonly ReservationStatus[] = [
-  'requested',
-  'confirmed',
-  'in-use',
-  'completed',
-  'rejected',
-];
+/** Error code set when the chosen listing ran out of spaces. */
+export const NO_SPACES_ERROR = 'no-spaces';
 
 const normalize = (text: string): string =>
   text
@@ -78,7 +71,7 @@ export class BookingStore {
     );
   });
 
-  /** The driver's finished or rejected reservations, most recent first. */
+  /** The driver's finished or cancelled reservations, most recent first. */
   readonly driverHistory = computed(() => {
     const driverId = this.profileStore.profile()?.id;
     return this.reservationsSignal()
@@ -89,14 +82,8 @@ export class BookingStore {
   readonly ownerReservations = computed(() =>
     this.reservationsSignal()
       .filter((r) => r.ownerId === this.iam.currentOwnerId())
-      .sort(
-        (a, b) =>
-          OWNER_STATUS_ORDER.indexOf(a.status) - OWNER_STATUS_ORDER.indexOf(b.status) ||
-          b.id - a.id,
-      ),
-  );
-  readonly pendingRequestCount = computed(
-    () => this.ownerReservations().filter((r) => r.status === 'requested').length,
+      // Open reservations first (they hold a space), then the finished ones; newest first.
+      .sort((a, b) => Number(b.isActive) - Number(a.isActive) || b.id - a.id),
   );
 
   constructor() {
@@ -106,7 +93,7 @@ export class BookingStore {
 
   search = (criteria: SearchCriteria): void => this.criteriaSignal.set(criteria);
 
-  /** Whether the driver can send a new request for the given listing. */
+  /** Whether the driver can book the given listing (it needs a free space). */
   canReserve = (listing: ParkingListing): boolean =>
     listing.isAvailable && !!this.profileStore.profile() && !this.activeReservation();
 
@@ -126,7 +113,7 @@ export class BookingStore {
       hourlyRate: listing.hourlyRate,
       plannedEntry: new Date().toISOString(),
       plannedHours: DEFAULT_RESERVATION_HOURS,
-      status: 'requested',
+      status: 'confirmed',
       startedAt: null,
       endedAt: null,
       totalCost: null,
@@ -138,17 +125,25 @@ export class BookingStore {
       next: (created) => {
         this.reservationsSignal.update((all) => [...all, created]);
         this.loadingSignal.set(false);
+        this.refreshListings();
         onSuccess?.(created);
       },
-      error: (err) => this.fail(err, 'Failed to create reservation'),
+      error: (err) => {
+        if (err?.status === 409) {
+          // Someone else took the last space in the meantime.
+          this.errorSignal.set(NO_SPACES_ERROR);
+          this.loadingSignal.set(false);
+          this.refreshListings();
+          return;
+        }
+        this.fail(err, 'Failed to create reservation');
+      },
     });
   };
 
-  acceptRequest = (reservation: Reservation): void =>
-    this.applyTransition(reservation, (r) => r.accept());
-
-  rejectRequest = (reservation: Reservation): void =>
-    this.applyTransition(reservation, (r) => r.reject());
+  /** The driver cancels a reservation that has not started; the space is freed. */
+  cancelReservation = (reservation: Reservation, onSuccess?: (cancelled: Reservation) => void): void =>
+    this.applyTransition(reservation, (r) => r.cancel(), onSuccess);
 
   startParking = (reservation: Reservation): void =>
     this.applyTransition(reservation, (r) => r.start(new Date()));
@@ -180,6 +175,7 @@ export class BookingStore {
             all.map((r) => (r.id === updated.id ? updated : r)),
           );
           this.loadingSignal.set(false);
+          this.refreshListings();
           onSuccess?.(updated);
         },
         error: (err) => this.fail(err, 'Failed to update reservation'),
@@ -194,6 +190,14 @@ export class BookingStore {
         next: (listings) => this.listingsSignal.set(listings),
         error: (err) => this.fail(err, 'Failed to load parking spaces'),
       });
+  };
+
+  /** Re-reads the listings so the free spaces shown to drivers stay current. */
+  private refreshListings = (): void => {
+    this.bookingService.getParkingListings().subscribe({
+      next: (listings) => this.listingsSignal.set(listings),
+      error: () => undefined,
+    });
   };
 
   private loadReservations = (): void => {

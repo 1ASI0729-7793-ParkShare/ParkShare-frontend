@@ -57,10 +57,16 @@
           <span>{{ reservation.vehicleModel }}</span>
         </div>
 
-        @if (reservation.status === 'confirmed') {
-          <button mat-flat-button type="button" [disabled]="store.loading()" (click)="onStart(reservation)">
-            {{ 'booking.reservation.start' | translate }}
-          </button>
+        @if (reservation.canCancel) {
+          <div class="foot-actions">
+            <button mat-stroked-button type="button" class="cancel" [disabled]="store.loading()"
+                    (click)="onCancel(reservation)">
+              {{ 'booking.reservation.cancel' | translate }}
+            </button>
+            <button mat-flat-button type="button" [disabled]="store.loading()" (click)="onStart(reservation)">
+              {{ 'booking.reservation.start' | translate }}
+            </button>
+          </div>
         } @else if (reservation.status === 'in-use') {
           <button mat-flat-button type="button" class="finish" [disabled]="store.loading()"
                   (click)="onFinish(reservation)">

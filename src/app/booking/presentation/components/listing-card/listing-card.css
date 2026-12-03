@@ -41,6 +41,11 @@ mat-card.highlighted {
   background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container);
 }
 
+.spaces-full {
+  border-color: transparent;
+  background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container);
+}
+
 .rating {
   display: inline-flex; align-items: center; gap: 4px; font: var(--mat-sys-label-large);
 }

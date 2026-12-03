@@ -23,6 +23,7 @@
 .status-confirmed { background: var(--mat-sys-primary-container); color: var(--mat-sys-on-primary-container); }
 .status-in-use { background: var(--mat-sys-tertiary-container); color: var(--mat-sys-on-tertiary-container); }
 .status-completed { background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface-variant); }
+.status-cancelled { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }
 .status-rejected { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }
 
 .details {
@@ -40,7 +41,3 @@
 .actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .no-action { font: var(--mat-sys-body-medium); color: var(--mat-sys-outline); }
 
-.reject {
-  --mat-button-filled-container-color: var(--mat-sys-error-container);
-  --mat-button-filled-label-text-color: var(--mat-sys-on-error-container);
-}

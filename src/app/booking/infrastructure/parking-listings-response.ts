@@ -14,6 +14,8 @@ export interface ParkingListingResource extends BaseResource {
   availability: ListingAvailability;
   latitude: number;
   longitude: number;
+  capacity?: number;
+  availableSpaces?: number;
   /** Owner-managed fields of the same document (parking-space-management context). */
   photos?: string[];
   features?: string[];

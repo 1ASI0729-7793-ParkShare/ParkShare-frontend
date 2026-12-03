@@ -1,4 +1,15 @@
-export type ReservationStatus = 'requested' | 'confirmed' | 'in-use' | 'completed' | 'rejected';
+/**
+ * Reservations are confirmed automatically when the driver books ('requested' and
+ * 'rejected' only remain for data created before that rule). The driver may cancel
+ * a reservation that has not started.
+ */
+export type ReservationStatus =
+  | 'requested'
+  | 'confirmed'
+  | 'in-use'
+  | 'completed'
+  | 'cancelled'
+  | 'rejected';
 
 /** Statuses in which a reservation still holds the parking space. */
 export const ACTIVE_STATUSES: readonly ReservationStatus[] = ['requested', 'confirmed', 'in-use'];
